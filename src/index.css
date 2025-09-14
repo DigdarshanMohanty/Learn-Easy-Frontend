@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Calm, accessible color system for autism-friendly design */
+    --background: 210 50% 98%;
+    --foreground: 210 20% 15%;
+
+    --card: 210 30% 97%;
+    --card-foreground: 210 20% 15%;
+
+    --popover: 210 30% 97%;
+    --popover-foreground: 210 20% 15%;
+
+    /* Soft, calming primary colors */
+    --primary: 200 40% 65%;
+    --primary-foreground: 210 50% 98%;
+    --primary-soft: 200 30% 85%;
+    --primary-hover: 200 45% 60%;
+
+    /* Gentle secondary tones */
+    --secondary: 180 25% 90%;
+    --secondary-foreground: 210 20% 25%;
+    --secondary-soft: 180 20% 95%;
+
+    /* Subtle, non-distracting muted colors */
+    --muted: 210 25% 92%;
+    --muted-foreground: 210 15% 45%;
+
+    /* Warm accent for positive feedback */
+    --accent: 120 30% 80%;
+    --accent-foreground: 120 40% 25%;
+    --accent-soft: 120 25% 90%;
+
+    /* Gentle warning colors */
+    --destructive: 0 45% 70%;
+    --destructive-foreground: 0 50% 98%;
+
+    /* Success colors for achievements */
+    --success: 140 35% 70%;
+    --success-foreground: 140 50% 98%;
+    --success-soft: 140 30% 88%;
+
+    /* Theme-specific colors */
+    --calm-blue: 210 45% 75%;
+    --soft-green: 140 30% 80%;
+    --gentle-purple: 260 25% 80%;
+    --warm-cream: 45 40% 92%;
+
+    /* Accessibility enhancements */
+    --border: 210 20% 85%;
+    --input: 210 20% 90%;
+    --ring: 200 40% 65%;
+    --focus-ring: 200 60% 50%;
+
+    /* High contrast variants */
+    --high-contrast-bg: 0 0% 100%;
+    --high-contrast-fg: 0 0% 0%;
+    --high-contrast-border: 0 0% 20%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark theme with gentle, non-harsh colors */
+    --background: 210 15% 12%;
+    --foreground: 210 20% 90%;
+
+    --card: 210 20% 15%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 210 20% 15%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 200 30% 60%;
+    --primary-foreground: 210 15% 12%;
+    --primary-soft: 200 20% 40%;
+    --primary-hover: 200 35% 65%;
+
+    --secondary: 210 25% 20%;
+    --secondary-foreground: 210 20% 85%;
+    --secondary-soft: 210 20% 25%;
+
+    --muted: 210 20% 18%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 120 20% 50%;
+    --accent-foreground: 120 15% 12%;
+    --accent-soft: 120 15% 30%;
+
+    --destructive: 0 35% 60%;
+    --destructive-foreground: 0 15% 12%;
+
+    --success: 140 25% 55%;
+    --success-foreground: 140 15% 12%;
+    --success-soft: 140 20% 35%;
+
+    --calm-blue: 210 30% 50%;
+    --soft-green: 140 20% 50%;
+    --gentle-purple: 260 20% 55%;
+    --warm-cream: 45 20% 25%;
+
+    --border: 210 20% 25%;
+    --input: 210 20% 20%;
+    --ring: 200 30% 60%;
+    --focus-ring: 200 40% 65%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-lexend;
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Accessibility focus styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-focus-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* High contrast mode support */
+  .high-contrast {
+    --background: var(--high-contrast-bg);
+    --foreground: var(--high-contrast-fg);
+    --border: var(--high-contrast-border);
+  }
+
+  /* Smooth transitions for theme changes */
+  * {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  /* Reduced motion for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
